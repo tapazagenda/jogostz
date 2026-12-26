@@ -21,11 +21,12 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Baixar o site do JogosTz
+      - name: Baixar o site do JogosTz (index com UIVO + os 5 jogos)
         run: |
           set -euo pipefail
           mkdir -p site/games
-          curl -fsSL https://jogostz.surge.sh/ -o site/index.html
+          curl -fsSL "https://files.shapes.inc/api/files/workshop--dot--20261226-183837-3dgkcy-JOGOSTZ-index-com-UIVO.html" -o site/index.html
+          curl -fsSL "https://files.shapes.inc/api/files/workshop--dot--20261226-182530-ig06lb-UIVO-Tapazaki-jogo.html" -o site/games/uivo.html
           for g in yoru akari hoshi hyakki; do
             curl -fsSL "https://jogostz.surge.sh/games/$g.html" -o "site/games/$g.html"
           done
