@@ -1,0 +1,39 @@
+name: Publicar JogosTz
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Baixar o site do JogosTz
+        run: |
+          set -euo pipefail
+          mkdir -p site/games
+          curl -fsSL https://jogostz.surge.sh/ -o site/index.html
+          for g in yoru akari hoshi hyakki; do
+            curl -fsSL "https://jogostz.surge.sh/games/$g.html" -o "site/games/$g.html"
+          done
+          ls -l site site/games
+      - name: Subir artefato do Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publicar no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
