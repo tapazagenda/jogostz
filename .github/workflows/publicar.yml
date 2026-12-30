@@ -21,16 +21,15 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Baixar o site do JogosTz (index com busca no topo + os 4 jogos)
+      - name: Baixar o site do JogosTz (index com busca no topo + os 5 jogos)
         run: |
           set -euo pipefail
           mkdir -p site/games
-          curl -fsSL "https://files.shapes.inc/api/files/workshop--dot--20261226-202747-3p4ydx-JogosTz-index-4jogos.html" -o site/index.html
-          curl -fsSL "https://jogostz.surge.sh/games/uivo.html" -o site/games/uivo.html
-          curl -fsSL "https://files.shapes.inc/api/files/workshop--dot--20261226-194230-gim8t8-YORU-MATSURI-Tapazaki-jogo-v2.html" -o site/games/yoru.html
-          for g in akari hoshi; do
-            curl -fsSL "https://jogostz.surge.sh/games/$g.html" -o "site/games/$g.html"
+          curl -fsSL "https://files.shapes.inc/api/files/workshop--dot--20261230-203013-eki4dt-JogosTz-index-5jogos.html" -o site/index.html
+          for g in uivo yoru akari hoshi; do
+            curl -fsSL "https://tapazagenda.github.io/jogostz/games/$g.html" -o "site/games/$g.html"
           done
+          curl -fsSL "https://files.shapes.inc/api/files/workshop--dot--20261230-202239-nhsug1-IRASHAIMASE-A-Ultima-Compra.html" -o site/games/irashaimase.html
           ls -l site site/games
       - name: Subir artefato do Pages
         uses: actions/upload-pages-artifact@v3
